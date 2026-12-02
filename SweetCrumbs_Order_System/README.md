@@ -1,115 +1,164 @@
-# 🍰 Sweet Crumbs Home Bakery – Order Management System
+
+# 🍰 Sweet Crumbs Home Bakery
+### AI-Powered Bakery Order Management System
 
 ## 📌 Project Overview
 
-Sweet Crumbs Home Bakery is a Python-based order management system that automates the bakery order approval process using **LangGraph** and **Pydantic**.
+Sweet Crumbs Home Bakery is an AI-powered bakery order management system built using Python, LangChain, and LangGraph.
 
-The system receives customer cake orders, validates the order details, requests human approval, and either saves or rejects the order.
+The project uses multiple AI agents to manage customer interactions, answer bakery-related questions, handle cake orders, create promotional posts, and process orders with owner approval.
 
-This project demonstrates a four-node workflow with human-in-the-loop approval.
+A supervisor agent coordinates the different agents and ensures that each request is handled by the appropriate team member.
 
-## 🎯 Project Objectives
+The main goal is to simplify bakery operations by automating customer support, order management, and marketing activities.
 
-- Create a structured workflow for bakery orders.
-- Separate customer interaction from order management.
-- Validate customer order details using Pydantic.
-- Implement human approval using LangGraph.
-- Save approved orders in a JSONL file.
-- Understand duplicate records caused by incorrect workflow execution.
+---
 
-## 👥 Project Roles
+## ✨ Features
 
-### 1. Customer Assistant
-Communicates with customers, understands their requirements, and collects cake order details.
+### 1. Customer Support
+- Responds to customer greetings and queries.
+- Provides information about bakery products.
+- Answers questions about delivery, payment, cancellation, and other policies.
+- Provides bakery opening hours.
 
-### 2. Order Manager
-Receives order information, validates it, requests human approval, and saves or rejects the order.
+### 2. Sales and Order Management
+- Accepts cake orders from customers.
+- Collects customer name, cake type, quantity, delivery date, and eggless preference.
+- Checks product prices.
+- Calculates the total order amount.
+- Supports different cake varieties.
+
+### 3. Owner Approval System
+- Sends completed orders for owner approval.
+- Allows the owner to approve or reject an order.
+- Processes only approved orders.
+
+### 4. Order Processing
+- Saves approved orders in a CSV file.
+- Generates an order invoice.
+- Maintains order records for future reference.
+
+### 5. Marketing Support
+- Allows the owner to request promotional content.
+- Generates social media posts and promotional messages using AI.
+
+### 6. FAQ Management
+- Uses ChromaDB for storing bakery-related frequently asked questions.
+- Retrieves relevant information based on customer queries.
+
+### 7. Logging
+- Records application activities and errors.
+- Stores logs in `team.log` for debugging.
+
+---
 
 ## 🛠️ Technologies Used
 
-- **Python 3.15** – Programming language.
-- **LangGraph** – Builds and manages the workflow.
-- **Pydantic** – Validates structured order information.
-- **Python-dotenv** – Manages environment variables.
-- **JSONL** – Stores approved orders.
-- **Git & GitHub** – Version control and project hosting.
+| Technology | Purpose |
+|---|---|
+| Python | Main programming language |
+| LangChain | Building AI agents and integrating language models |
+| LangGraph | Managing agent workflows and communication |
+| Groq API | Provides access to the LLM |
+| ChromaDB | Vector database for FAQ retrieval |
+| Pydantic | Data validation and structured outputs |
+| CSV | Storing customer orders |
+| python-dotenv | Managing environment variables |
+
+---
+
+## 🤖 AI Agent Architecture
+
+The system consists of a supervisor and multiple specialized agents.
+
+### Supervisor Agent
+- Receives customer or owner messages.
+- Determines which agent should handle the request.
+- Coordinates the workflow.
+- Finishes the process after the task is completed.
+
+### Sales Agent
+- Handles customer queries.
+- Provides product and bakery information.
+- Collects order details.
+- Calculates order totals.
+
+### Marketing Agent
+- Creates promotional content.
+- Generates social media posts and offers.
+
+### Owner Approval Agent
+- Requests the owner's permission before processing an order.
+- Handles approval or rejection.
+
+### Operations Agent
+- Processes approved orders.
+- Saves order information.
+- Generates invoices.
+
+### Decline Agent
+- Handles rejected orders.
+- Informs the customer that the order was not accepted.
+
+---
 
 ## 📂 Project Structure
 
 ```text
 SweetCrumbs_Order_System/
 │
-├── .venv/              # Virtual environment
-├── main.py             # Main application
-├── .env                # Environment variables
-├── .gitignore          # Files excluded from GitHub
-├── requirements.txt    # Project dependencies
-├── README.md           # Project documentation
-└── orders.jsonl        # Saved customer orders
+├── app.py
+├── team.py
+├── agents.py
+├── tools.py
+├── requirements.txt
+├── README.md
+├── .env
+├── .gitignore
+│
+├── data/
+│   ├── orders.csv
+│   └── chroma/
+│
+├── team.log
+│
+└── .venv/
 ```
 
-## 🔄 Workflow Architecture
+### File Description
 
-The project consists of four main nodes:
+| File | Description |
+|---|---|
+| `app.py` | Main application entry point |
+| `team.py` | Defines the LangGraph workflow and supervisor |
+| `agents.py` | Contains the specialized AI agents |
+| `tools.py` | Contains bakery tools, menu, prices, FAQs, and order-saving functions |
+| `requirements.txt` | Lists required Python packages |
+| `.env` | Stores the Groq API key |
+| `data/orders.csv` | Stores approved customer orders |
+| `data/chroma/` | Stores the FAQ vector database |
+| `team.log` | Stores application logs |
+| `.gitignore` | Specifies files Git should ignore |
 
-1. **Receive Order:** Receives customer information and validates it using Pydantic.
-2. **Approval:** Pauses the workflow and requests human approval.
-3. **Save Order:** Saves the order if it is approved.
-4. **Reject Order:** Rejects the order if it is not approved.
-
-### Workflow Diagram
-
-```text
-             START
-               |
-               v
-         Receive Order
-               |
-               v
-            Approval
-               |
-         +-----+-----+
-         |           |
-        YES          NO
-         |           |
-         v           v
-     Save Order  Reject Order
-         |           |
-         v           v
-        END         END
-```
-
-## 📦 Pydantic Data Model
-
-The `OrderHandoff` model transfers structured information between the Customer Assistant and Order Manager.
-
-It contains the following fields:
-
-- Customer name
-- Cake name
-- Quantity
-- Eggless preference
-- Delivery date
-- Optional customer phone number
-
-Pydantic validates the order information and ensures that the quantity is greater than zero.
+---
 
 ## ⚙️ Installation and Setup
 
-### 1. Clone the Repository
+### Step 1: Clone the Repository
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/SweetCrumbs-Order-System.git
-cd SweetCrumbs-Order-System
+git clone <your-github-repository-url>
+cd SweetCrumbs_Order_System
 ```
 
-### 2. Create a Virtual Environment
+### Step 2: Create a Virtual Environment
 
 ```bash
 python -m venv .venv
 ```
 
-### 3. Activate the Virtual Environment
+### Step 3: Activate the Virtual Environment
 
 For Windows PowerShell:
 
@@ -117,81 +166,157 @@ For Windows PowerShell:
 .venv\Scripts\activate
 ```
 
-### 4. Install Dependencies
+### Step 4: Install Dependencies
 
 ```bash
-python -m pip install -r requirements.txt
+pip install -r requirements.txt
 ```
 
-### 5. Run the Application
+### Step 5: Configure the API Key
+
+Create a `.env` file in the project root directory.
+
+Add your Groq API key:
+
+```env
+GROQ_API_KEY=your_groq_api_key
+```
+
+Get your API key from:
+
+https://console.groq.com/
+
+### Step 6: Run the Application
 
 ```bash
-python main.py
+python app.py
 ```
-
-## 🧪 Testing
-
-The application tests two approval paths.
-
-### YES Path – Order Approved
-
-- The order is received and validated.
-- Human approval is requested.
-- The order is approved.
-- The order is saved in `orders.jsonl`.
-- Final status: **Approved and Saved**.
-
-### NO Path – Order Rejected
-
-- The order is received and validated.
-- Human approval is requested.
-- The order is rejected.
-- The order is not saved.
-- Final status: **Rejected**.
-
-## ⚠️ Deliberate Failure Experiment
-
-To understand the importance of workflow execution order, the `save_order()` operation is deliberately moved before `interrupt()` in the approval node.
-
-### Observation
-
-When an order is approved:
-
-1. The order is saved before the interruption.
-2. The workflow pauses for human approval.
-3. After approval, LangGraph resumes the interrupted node from its beginning.
-4. The save operation executes again.
-5. Two records are written into `orders.jsonl`.
-
-### Result
-
-**One approval produces two saved records instead of one.**
-
-### Explanation
-
-LangGraph restarts the interrupted node when it resumes. Therefore, operations performed before `interrupt()` may execute again.
-
-This causes a duplicate side effect.
-
-### Solution
-
-The `save_order()` operation must be executed only after the approval decision. Restoring the original workflow ensures that an approved order is saved only once.
-
-## 🔐 Security
-
-- `.env` is excluded from GitHub using `.gitignore`.
-- `.venv/` is excluded from GitHub.
-- API keys and sensitive information should never be uploaded to a public repository.
-
-## ✅ Conclusion
-
-The Sweet Crumbs Home Bakery Order Management System demonstrates how LangGraph can organize a business process into separate workflow nodes and how Pydantic can validate information passed between roles.
-
-It also highlights the importance of human approval and the risk of duplicate operations when an interrupted workflow resumes.
 
 ---
 
-**Project:** Sweet Crumbs Home Bakery – Order Management System  
-**Language:** Python  
-**Framework:** LangGraph  
-**Validation:** Pydantic
+## 💬 Example Usage
+
+### Customer Interaction
+
+**Customer:**
+```text
+Good morning
+```
+
+**Bot:**
+```text
+Good morning! How can I help you today?
+```
+
+### Price Inquiry
+
+**Customer:**
+```text
+What is the price of plum cake?
+```
+
+**Bot:**
+```text
+The price of plum cake is Rs 500.
+```
+
+### Delivery Inquiry
+
+**Customer:**
+```text
+Do you deliver to my area?
+```
+
+**Bot:**
+```text
+We deliver within 5 km of the bakery.
+Delivery charges are Rs 50.
+```
+
+### Cake Order
+
+**Customer:**
+```text
+I'm Ravi, book 2 eggless plum cakes for 24 December.
+```
+
+The system collects the order details and calculates the total.
+
+**Owner Approval:**
+```text
+Customer: Ravi
+Item: 2 x plum cake
+Date: 24 December
+Total: Rs 1000
+
+Enter yes / no:
+```
+
+After approval, the order is saved in the CSV file and an invoice is generated.
+
+### Marketing Request
+
+**Owner:**
+```text
+Owner: Create a Christmas promotion post.
+```
+
+The marketing agent generates promotional content for the bakery.
+
+---
+
+## 🔄 Workflow
+
+1. The customer or owner enters a message.
+2. The supervisor identifies the appropriate agent.
+3. The selected agent processes the request.
+4. If an order is completed, it is sent for owner approval.
+5. Approved orders are processed and saved.
+6. The system returns the final response.
+
+---
+
+## 🔐 Environment Variables and Security
+
+- Store API keys in the `.env` file.
+- Never upload API keys or passwords to GitHub.
+- Add `.env` and `.venv/` to `.gitignore`.
+- Keep customer order information protected.
+
+---
+
+## 🚀 Future Enhancements
+
+- Develop a graphical user interface or web application.
+- Integrate WhatsApp for customer communication.
+- Add online payment integration.
+- Provide real-time order tracking.
+- Add customer order history.
+- Generate PDF invoices.
+- Add email and SMS notifications.
+- Introduce an analytics dashboard for bakery sales.
+- Add inventory and ingredient management.
+
+---
+
+## 🎯 Conclusion
+
+Sweet Crumbs Home Bakery demonstrates how AI agents and workflow automation can simplify everyday bakery operations.
+
+By combining LangChain, LangGraph, and Groq, the system provides an automated approach to customer support, order management, owner approvals, and marketing.
+
+The project demonstrates the practical application of multi-agent AI systems in a small business environment.
+
+---
+
+## 👩‍💻 Project Information
+
+**Project Name:** Sweet Crumbs Home Bakery
+
+**Project Type:** AI-Based Order Management System
+
+**Programming Language:** Python
+
+**Core Frameworks:** LangChain and LangGraph
+
+**LLM Provider:** Groq
