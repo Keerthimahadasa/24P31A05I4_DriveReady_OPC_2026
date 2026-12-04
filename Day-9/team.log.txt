@@ -1,0 +1,50 @@
+2026-12-02 20:42:22,239 Application started
+2026-12-02 20:49:34,568 Application started
+2026-12-02 20:55:10,352 telegram: new request from owner
+2026-12-02 20:55:12,802 supervisor -> marketing (Owner request for a post/promotion; marketing handles Owner messages.)
+2026-12-02 20:55:13,936 marketing: draft post written
+2026-12-02 20:55:13,968 supervisor -> FINISH (post drafted)
+2026-12-02 20:56:07,577 telegram: new request from owner
+2026-12-02 20:56:10,346 supervisor -> sales (Owner is requesting to place an order, which is a sales request rather than a marketing post)
+2026-12-02 20:59:33,815 Application is stopping. This might take a moment.
+2026-12-02 20:59:33,818 Application.stop() complete
+2026-12-02 20:59:56,905 Application started
+2026-12-02 20:59:59,581 telegram: new request from owner
+2026-12-02 21:00:01,734 supervisor -> sales (Owner is requesting to place an order, which is a sales-type request.)
+2026-12-02 21:03:05,582 Application is stopping. This might take a moment.
+2026-12-02 21:03:05,583 Application.stop() complete
+2026-12-02 21:03:22,484 Application started
+2026-12-02 21:03:28,942 telegram: new request from owner
+2026-12-02 21:03:31,015 supervisor -> marketing (Owner request for promotional text; marketing handles Owner messages.)
+2026-12-02 21:03:32,373 marketing: draft post written
+2026-12-02 21:03:32,374 supervisor -> FINISH (post drafted)
+2026-12-02 21:04:20,277 telegram: new request from owner
+2026-12-02 21:04:22,367 supervisor -> marketing (Owner message; marketing handles all Owner requests)
+2026-12-02 21:04:23,257 marketing: draft post written
+2026-12-02 21:04:23,259 supervisor -> FINISH (post drafted)
+2026-12-02 21:06:09,997 telegram: new request from owner
+2026-12-02 21:06:12,485 supervisor -> marketing (Owner request for promotional text; marketing handles Owner messages.)
+2026-12-02 21:06:13,896 marketing: draft post written
+2026-12-02 21:06:13,899 supervisor -> FINISH (post drafted)
+2026-12-02 21:09:37,772 Application is stopping. This might take a moment.
+2026-12-02 21:09:37,774 Application.stop() complete
+2026-12-02 21:09:54,870 Application started
+2026-12-02 21:09:56,188 telegram: new request from owner
+2026-12-02 21:09:56,208 supervisor -> sales
+2026-12-02 21:10:00,742 sales: order=None
+2026-12-02 21:10:00,743 supervisor -> FINISH
+2026-12-02 21:10:23,221 telegram: new request from owner
+2026-12-02 21:10:23,226 supervisor -> sales
+2026-12-02 21:10:25,622 sales: order=None
+2026-12-02 21:10:25,624 supervisor -> FINISH
+2026-12-02 21:10:55,170 telegram: new request from owner
+2026-12-02 21:10:55,179 supervisor -> sales
+2026-12-02 21:11:00,522 sales: order={'name': 'Likhitha', 'item': 'chocolate cake', 'qty': 1, 'date': 'tomorrow', 'eggless': False, 'total': 650}
+2026-12-02 21:11:00,524 supervisor -> operations
+2026-12-02 21:11:47,330 owner_approval: approved=True
+2026-12-02 21:11:48,016 sheets: row added for Likhitha
+2026-12-02 21:11:53,228 gmail: sent 'Invoice: Likhitha · Rs 650'
+2026-12-02 21:11:53,228 operations: saved and invoiced Rs 650
+2026-12-02 21:11:53,229 supervisor -> FINISH
+2026-12-02 21:24:30,139 Application is stopping. This might take a moment.
+2026-12-02 21:24:30,142 Application.stop() complete
